@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sürpriz | Nurida</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="ambient-bg"></div>
+
+    <section id="scene-1" class="scene active">
+        <div class="content">
+            <h1>Hoş Geldin</h1>
+            <p>Bu deneyim Nurida'ya özeldir.</p>
+            <div class="login-box">
+                <input type="text" id="password-input" placeholder="Şifre..." autocomplete="off">
+                <button id="login-btn">Giriş Yap</button>
+            </div>
+            <p class="hint">İpucu: Kırmızı Kalp Emojisi (❣️)</p>
+            <p id="error-msg" class="hidden">Şifre yanlış. Tekrar dene.</p>
+        </div>
+    </section>
+
+    <section id="scene-2" class="scene">
+        <canvas id="heart-canvas"></canvas>
+        <div class="content overlay">
+            <h2 class="fade-in-text">Nurida...</h2>
+            <p class="fade-in-text delay-1">Seni tanımak gerçekten güzel bir sürpriz oldu.</p>
+            <div class="tap-area" onclick="nextScene()">
+                <span class="pulse-text">Devam etmek için dokun</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-3" class="scene">
+        <div class="content">
+            <div class="msg-container">
+                <p class="typing-text" data-text="Bazen hayat karşına öyle insanları çıkarır ki..."></p>
+                <p class="typing-text delay-2" data-text="Her şey daha renkli görünmeye başlar."></p>
+            </div>
+            <button class="next-btn hidden-btn" onclick="nextScene()">Sürprizi Aç ✨</button>
+        </div>
+    </section>
+
+    <section id="scene-4" class="scene" id="touch-scene">
+        <div class="content">
+            <h3>Ekrana Dokun!</h3>
+            <p>Her dokunuşta küçük bir sürpriz seni bekliyor.</p>
+            <div id="touch-area"></div>
+            <button class="next-btn bottom" onclick="nextScene()">Yeterince Eğlendim ➝</button>
+        </div>
+    </section>
+
+    <section id="scene-5" class="scene">
+        <div class="stars-container">
+            </div>
+        <div class="content">
+            <h2>Sen bir yıldızsın.</h2>
+            <p>Etrafına yaydığın ışık hiç sönmesin.</p>
+            <button class="next-btn" onclick="nextScene()">Devam Et</button>
+        </div>
+    </section>
+
+    <section id="scene-6" class="scene">
+        <div class="breathing-circle"></div>
+        <div class="content">
+            <p>Derin bir nefes al...</p>
+            <p class="small">Huzur seninle olsun.</p>
+            <button class="next-btn" onclick="nextScene()">Nefes Ver ➝</button>
+        </div>
+    </section>
+
+    <section id="scene-7" class="scene">
+        <div class="content">
+            <h1 class="glitch" data-text="POZİTİF">POZİTİF</h1>
+            <h1 class="glitch" data-text="ENERJİ">ENERJİ</h1>
+            <p>Senin enerjin bulaşıcı!</p>
+            <button class="next-btn" onclick="nextScene()">Yakala ⚡</button>
+        </div>
+    </section>
+
+    <section id="scene-8" class="scene">
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+        <div class="content">
+            <p>Bir dilek tut...</p>
+            <p class="small">(Dileğini tuttuğunda aleve dokun)</p>
+        </div>
+    </section>
+
+    <section id="scene-9" class="scene">
+        <div class="mirror-effect">
+            <div class="smiley">:)</div>
+        </div>
+        <div class="content">
+            <h2>Gülümse!</h2>
+            <p>Sana en çok gülmek yakışıyor.</p>
+            <button class="next-btn" onclick="nextScene()">Gülümsedim ➝</button>
+        </div>
+    </section>
+
+    <section id="scene-10" class="scene">
+        <div class="chain-anim">
+            <div class="link"></div><div class="link"></div><div class="link"></div>
+        </div>
+        <div class="content">
+            <p>Samimiyet en güzel bağdır.</p>
+            <button class="next-btn" onclick="nextScene()">İlerle</button>
+        </div>
+    </section>
+
+    <section id="scene-11" class="scene">
+        <div class="flower-loader"></div>
+        <div class="content">
+            <p>Her gün yeniden açan çiçekler gibi...</p>
+            <p>Umutların hep taze kalsın.</p>
+            <button class="next-btn" onclick="nextScene()">Çiçeği Al 🌸</button>
+        </div>
+    </section>
+
+    <section id="scene-12" class="scene">
+        <div class="rain"></div>
+        <div class="content">
+            <p>Üzerine sadece...</p>
+            <h2>Mutluluk yağsın.</h2>
+            <button class="next-btn" onclick="nextScene()">Şemsiyeyi Aç ☂️</button>
+        </div>
+    </section>
+
+    <section id="scene-13" class="scene">
+        <div class="equalizer">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="content">
+            <p>Hayatın ritmi hep keyifli olsun.</p>
+            <button class="next-btn" onclick="nextScene()">Dans Et 💃</button>
+        </div>
+    </section>
+
+    <section id="scene-14" class="scene">
+        <div class="card-wrapper" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <p>Kartı Çevirmek İçin Dokun</p>
+                </div>
+                <div class="card-back">
+                    <p>✨ Harikasın ✨</p>
+                </div>
+            </div>
+        </div>
+        <div class="content bottom-fix">
+            <button class="next-btn" onclick="nextScene()">Devam</button>
+        </div>
+    </section>
+
+    <section id="scene-15" class="scene">
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="happy-bar"></div>
+        </div>
+        <div class="content">
+            <p>Mutluluk Yükleniyor... %<span id="load-text">0</span></p>
+            <button class="next-btn hidden-btn" id="btn-15" onclick="nextScene()">Tamamlandı</button>
+        </div>
+    </section>
+
+    <section id="scene-16" class="scene">
+        <div class="balloon-container" id="balloons">
+            </div>
+        <div class="content">
+            <p>Stresi patlat! (Balonlara dokun)</p>
+            <button class="next-btn hidden-btn" id="btn-16" onclick="nextScene()">Rahatladım ➝</button>
+        </div>
+    </section>
+
+    <section id="scene-17" class="scene">
+        <div class="quote-box">
+            <blockquote>"Güzel günler sana gelmez, sen onlara yürümelisin."</blockquote>
+            <cite>- Mevlana</cite>
+        </div>
+        <button class="next-btn" onclick="nextScene()">Yürüyorum 🚶‍♀️</button>
+    </section>
+
+    <section id="scene-18" class="scene">
+        <div class="pulse-ring"></div>
+        <div class="content">
+            <h2>Az kaldı...</h2>
+            <p>Büyük finale hazır mısın Nurida?</p>
+            <button class="next-btn" onclick="nextScene()">Evet Hazırım!</button>
+        </div>
+    </section>
+
+    <section id="scene-19" class="scene">
+        <div class="gift-box" onclick="nextScene()">
+            🎁
+        </div>
+        <div class="content">
+            <p>Kutuyu açmak için dokun</p>
+        </div>
+    </section>
+
+    <section id="scene-20" class="scene">
+        <div class="final-heart">❤️</div>
+        <div class="content">
+            <h1 class="main-title">Günün Güzel Geçsin</h1>
+            <h1 class="name-title">Nurida</h1>
+            <p class="final-msg">Bu küçük sürpriz her zaman burada kalacak.</p>
+            <p class="sub-msg">Yüzündeki gülümseme hiç eksik olmasın.</p>
+            <button class="replay-btn" onclick="location.reload()">Tekrar Başlat ↺</button>
+        </div>
+        <div class="fireworks"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

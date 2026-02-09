@@ -1,0 +1,356 @@
+:root {
+    --bg-color: #1a0b16;
+    --accent-color: #ff4d6d;
+    --text-color: #fff0f5;
+    --gold: #ffd700;
+    --font-main: 'Montserrat', sans-serif;
+    --font-script: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow: hidden; /* Kaydırma yasak */
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Arka Plan Hareketli Gradient */
+#ambient-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, #4a0e2e, #1a0b16);
+    z-index: -1;
+    animation: bgMove 15s infinite alternate;
+}
+
+@keyframes bgMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-20%, -20%); }
+}
+
+/* Sahne Yapısı */
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* Varsayılan gizli */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+.scene.active {
+    display: flex;
+    opacity: 1;
+    animation: fadeInScene 1s forwards;
+}
+
+.scene.exit {
+    animation: fadeOutScene 0.8s forwards;
+}
+
+@keyframes fadeInScene {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeOutScene {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+/* Ortak Tipografi ve Butonlar */
+h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.next-btn, #login-btn, .replay-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 15px 30px;
+    color: white;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.next-btn:active, #login-btn:active {
+    transform: scale(0.95);
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.hidden-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s;
+}
+
+.show-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* SAHNE 1: GİRİŞ */
+.login-box input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--accent-color);
+    color: white;
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 10px;
+    width: 150px;
+    margin-bottom: 20px;
+    outline: none;
+}
+.hint { font-size: 0.8rem; opacity: 0.6; margin-top: 10px; }
+#error-msg { color: #ff4d4d; font-size: 0.9rem; margin-top: 10px; }
+.hidden { display: none; }
+.shake { animation: shake 0.5s; }
+
+/* SAHNE 2: CANVAS */
+#heart-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+.overlay { z-index: 2; pointer-events: none; }
+.tap-area { pointer-events: auto; margin-top: 50px; padding: 20px; }
+.pulse-text { animation: pulse 2s infinite; font-size: 0.9rem; opacity: 0.7; }
+
+@keyframes pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* SAHNE 3: TEXT */
+.typing-text {
+    border-right: 2px solid var(--accent-color);
+    white-space: nowrap;
+    overflow: hidden;
+    margin: 0 auto 10px;
+    display: inline-block;
+    max-width: 0;
+}
+.typing-anim { animation: typing 2s steps(40, end) forwards, blink .75s step-end infinite; max-width: 100%; }
+.delay-2 { animation-delay: 2.5s; }
+
+@keyframes typing { from { max-width: 0 } to { max-width: 100% } }
+@keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--accent-color) } }
+
+/* SAHNE 4: DOKUN */
+#touch-area {
+    width: 300px;
+    height: 300px;
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 50%;
+    margin: 20px auto;
+    position: relative;
+}
+.mini-heart {
+    position: absolute;
+    color: var(--accent-color);
+    font-size: 20px;
+    animation: floatUp 1s ease-out forwards;
+}
+@keyframes floatUp {
+    to { transform: translateY(-100px); opacity: 0; }
+}
+
+/* SAHNE 5: YILDIZLAR */
+.stars-container { position: absolute; width: 100%; height: 100%; z-index: -1; }
+.star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: twinkle 2s infinite;
+}
+@keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* SAHNE 6: NEFES */
+.breathing-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+    margin: 0 auto 40px;
+    animation: breathe 4s infinite ease-in-out;
+}
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(2); opacity: 0.7; }
+}
+
+/* SAHNE 7: GLITCH */
+.glitch {
+    font-size: 3rem;
+    font-weight: bold;
+    position: relative;
+    color: white;
+}
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: var(--bg-color);
+}
+.glitch::before { left: 2px; text-shadow: -1px 0 red; clip: rect(24px, 550px, 90px, 0); animation: glitch-anim 3s infinite linear alternate-reverse; }
+.glitch::after { left: -2px; text-shadow: -1px 0 blue; clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2s infinite linear alternate-reverse; }
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 30px, 0); }
+    100% { clip: rect(80px, 9999px, 100px, 0); }
+}
+
+/* SAHNE 8: MUM */
+.candle { width: 30px; height: 80px; background: white; margin: 0 auto 30px; position: relative; border-radius: 3px; }
+.flame {
+    width: 20px; height: 30px;
+    background: orange;
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -35px; left: 5px;
+    box-shadow: 0 0 20px orange;
+    animation: flick 0.1s infinite;
+    cursor: pointer;
+}
+.flame.off { display: none; }
+@keyframes flick { 0% { transform: skewX(-2deg); } 100% { transform: skewX(2deg); } }
+
+/* SAHNE 11: ÇİÇEK */
+.flower-loader {
+    width: 50px; height: 50px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    box-shadow: 0 0 0 10px rgba(255,77,109,0.3);
+    animation: flowerPulse 2s infinite;
+}
+@keyframes flowerPulse { 0% { box-shadow: 0 0 0 0px rgba(255,77,109,0.7); } 100% { box-shadow: 0 0 0 30px rgba(255,77,109,0); } }
+
+/* SAHNE 13: EQUALIZER */
+.equalizer { display: flex; justify-content: center; gap: 5px; height: 50px; align-items: flex-end; margin-bottom: 30px; }
+.bar { width: 10px; background: var(--gold); animation: eq 1s infinite ease-in-out; }
+.bar:nth-child(2) { animation-delay: 0.1s; }
+.bar:nth-child(3) { animation-delay: 0.2s; }
+.bar:nth-child(4) { animation-delay: 0.3s; }
+.bar:nth-child(5) { animation-delay: 0.4s; }
+@keyframes eq { 0%, 100% { height: 10px; } 50% { height: 50px; } }
+
+/* SAHNE 14: KART */
+.card-wrapper {
+    perspective: 1000px;
+    width: 250px; height: 350px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+.card-inner {
+    position: relative; width: 100%; height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+.card-wrapper.flipped .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.card-front { background: #333; color: white; border: 2px solid var(--gold); }
+.card-back { background: var(--text-color); color: var(--bg-color); transform: rotateY(180deg); font-family: var(--font-script); font-size: 2rem;}
+
+/* SAHNE 15: LOADER */
+.loading-bar-container { width: 80%; height: 10px; background: #333; border-radius: 5px; margin: 0 auto 20px; overflow: hidden; }
+.loading-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent-color), var(--gold)); transition: width 0.1s; }
+
+/* SAHNE 16: BALONLAR - DÜZELTİLDİ */
+.balloon-container { 
+    width: 100%;
+    height: 60vh; /* Yüksekliği sabitledik */
+    position: relative; 
+    overflow: visible; /* Patlama efekti taşabilsin */
+    margin-bottom: 20px;
+}
+
+.balloon {
+    width: 50px; 
+    height: 65px;
+    background: var(--accent-color);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    position: absolute;
+    bottom: -100px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2), 0 5px 15px rgba(255,77,109,0.3);
+    animation: rise 5s linear infinite;
+    z-index: 10;
+}
+
+/* Balon ipi */
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    width: 2px;
+    height: 15px;
+    background: rgba(255,255,255,0.5);
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) translateX(0); opacity: 1; }
+    25% { transform: translateY(-20vh) translateX(15px); }
+    50% { transform: translateY(-40vh) translateX(-15px); }
+    75% { transform: translateY(-60vh) translateX(10px); }
+    100% { transform: translateY(-90vh) translateX(-10px); opacity: 0.8; }
+}
+
+/* SAHNE 19: KUTU */
+.gift-box { font-size: 5rem; cursor: pointer; animation: shake 2s infinite; }
+@keyframes shake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(10deg); } 75% { transform: rotate(-10deg); } }
+
+/* SAHNE 20: FİNAL */
+.final-heart { font-size: 6rem; animation: heartbeat 1.5s infinite; color: red; text-shadow: 0 0 50px red; margin-bottom: 20px; }
+.name-title { font-family: var(--font-script); font-size: 4rem; color: var(--gold); margin: 10px 0; }
+@keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
